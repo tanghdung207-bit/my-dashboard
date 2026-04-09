@@ -3,146 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dũng's Mastery Dashboard</title>
+    <title>Dũng's Smart Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --accent: #38bdf8;
-            --highlight: #fb7185;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-        header {
-            text-align: center;
-            padding: 40px 0;
-            border-bottom: 1px solid #334155;
-            margin-bottom: 30px;
-        }
-        h1 { font-weight: 600; color: var(--accent); margin-bottom: 10px; }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s;
-        }
-        .card:hover { transform: translateY(-5px); }
-        h2 { border-left: 4px solid var(--accent); padding-left: 15px; font-size: 1.2rem; }
-        .schedule-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            font-size: 0.9rem;
-        }
-        .schedule-table td {
-            padding: 10px;
-            border-bottom: 1px solid #334155;
-        }
-        .time { font-weight: 600; color: var(--accent); width: 100px; }
-        .links-list { list-style: none; padding: 0; }
-        .links-list li { margin-bottom: 12px; }
-        .links-list a {
-            color: var(--highlight);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .links-list a:hover { text-decoration: underline; }
-        .badge {
-            display: inline-block;
-            background: #334155;
-            padding: 2px 8px;
-            border-radius: 5px;
-            font-size: 0.75rem;
-            margin-bottom: 5px;
-        }
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
+        :root { --bg-color: #0f172a; --card-bg: #1e293b; --text-main: #f8fafc; --accent: #38bdf8; --highlight: #fb7185; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; }
+        header { text-align: center; padding: 20px 0; border-bottom: 1px solid #334155; }
+        h1 { color: var(--accent); }
+        .card { background: var(--card-bg); padding: 20px; border-radius: 15px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        
+        /* CSS cho mũi tên chuyển ngày */
+        .date-control { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: #334155; padding: 10px 20px; border-radius: 10px; }
+        .arrow-btn { background: var(--accent); border: none; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .arrow-btn:hover { opacity: 0.8; }
+        #current-date-display { font-weight: 600; color: var(--highlight); }
+
+        .schedule-table { width: 100%; border-collapse: collapse; }
+        .schedule-table td { padding: 12px; border-bottom: 1px solid #334155; }
+        .time { font-weight: 600; color: var(--accent); width: 120px; }
+        
+        /* CSS cho phần đổi Task */
+        .update-box { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        select, input { padding: 8px; border-radius: 5px; border: none; background: #0f172a; color: white; }
+        .btn-update { background: var(--highlight); border: none; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>Dũng's Mastery Dashboard</h1>
-        <p>Lộ trình Chinh phục Business Data Analyst & Copywriting</p>
+        <h1>Dũng's Smart Dashboard</h1>
+        <p>Hệ thống quản lý lộ trình Business Data Analyst</p>
     </header>
 
-    <div class="grid">
-        <div class="card" style="grid-column: span 2;">
-            <h2>Lịch Trình "Cú Đêm" Hàng Ngày</h2>
-            <table class="schedule-table">
-                <tr><td class="time">07:00 - 12:00</td><td>Học trên trường (Quản trị Kinh doanh)</td></tr>
-                <tr><td class="time">13:00 - 15:00</td><td><strong>Gia sư IELTS</strong> (Cố định/Tự học Shadowing)</td></tr>
-                <tr><td class="time">15:30 - 17:30</td><td>Nghỉ ngơi / Gym / Vận động nhẹ</td></tr>
-                <tr><td class="time">20:00 - 22:00</td><td><strong>Kỹ năng cứng:</strong> Excel / Python / Business Analyst</td></tr>
-                <tr><td class="time">22:15 - 23:15</td><td><strong>IELTS Input:</strong> Xem phim / Đọc báo Anh-Anh (Word of World)</td></tr>
-                <tr><td class="time">23:15 - 00:00</td><td><strong>Deep Night:</strong> Case Study / Tâm lý học / Nhật ký phản biện</td></tr>
+    <div class="card">
+        <div class="date-control">
+            <button class="arrow-btn" onclick="changeDay(-1)">← Ngày trước</button>
+            <div id="current-date-display">Thứ 5 (09/04)</div>
+            <button class="arrow-btn" onclick="changeDay(1)">Ngày sau →</button>
+        </div>
+
+        <table class="schedule-table" id="schedule-body">
             </table>
-        </div>
 
-        <div class="card">
-            <h2>Học liệu IELTS (Band 2.5+)</h2>
-            <ul class="links-list">
-                <li><span class="badge">Phim</span><br><a href="https://www.youtube.com/playlist?list=PLzQug2pV17x8pFF63pHMRYPy8G_pd6MrA" target="_blank">Extra English (Full 30 Episodes)</a></li>
-                <li><span class="badge">Reading</span><br><a href="https://www.newsinlevels.com/level/level-1/" target="_blank">News In Levels (Cấp độ 1)</a></li>
-                <li><span class="badge">Listening</span><br><a href="https://learningenglish.voanews.com/p/5644.html" target="_blank">VOA Learning English - 52 Lessons</a></li>
-            </ul>
-        </div>
+        <hr style="margin-top: 30px; border: 0.5px solid #334155;">
 
-        <div class="card">
-            <h2>Business Data Analyst</h2>
-            <ul class="links-list">
-                <li><span class="badge">Excel</span><br><a href="https://www.simplilearn.com/business-analytics-excel-free-course-skillup" target="_blank">Excel for Business Analytics</a></li>
-                <li><span class="badge">BA</span><br><a href="https://www.udemy.com/course/free-business-analysis-fundamentals-for-it-professionals/" target="_blank">BA Fundamentals (Free)</a></li>
-                <li><span class="badge">Tư duy</span><br><a href="https://www.youtube.com/c/HarvardBusinessReview" target="_blank">Harvard Business Review Case Studies</a></li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>Copywriting & Tâm lý</h2>
-            <ul class="links-list">
-                <li><span class="badge">Tâm lý</span><br><a href="https://www.milesbeckler.com/the-boron-letters-gary-halbert/" target="_blank">The Boron Letters (Gary Halbert)</a></li>
-                <li><span class="badge">Content</span><br><a href="https://academy.hubspot.com/courses/content-marketing" target="_blank">Content Marketing Certification</a></li>
-                <li><span class="badge">Kiến thức</span><br><a href="https://www.brandsvietnam.com/chien-dich" target="_blank">Brands Vietnam - Case Study Việt</a></li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>Ghi chú cho Cú Đêm</h2>
-            <p style="font-size: 0.9rem; color: #94a3b8;">
-                * Sử dụng sự nhạy cảm của bạn như một vũ khí trong Copywriting.<br><br>
-                * Đừng chỉ học code, hãy học cách dùng dữ liệu để giải quyết bài toán của sếp.<br><br>
-                * Shadowing 15 phút mỗi ngày là chìa khóa cho Speaking band 5.0.
-            </p>
+        <h3>Thay đổi Task nhanh</h3>
+        <div class="update-box">
+            <select id="time-select">
+                <option value="13:00 - 15:00">13:00 - 15:00</option>
+                <option value="20:00 - 22:00">20:00 - 22:00</option>
+                <option value="22:15 - 23:15">22:15 - 23:15</option>
+                <option value="23:15 - 00:00">23:15 - 00:00</option>
+            </select>
+            <input type="text" id="new-task-input" placeholder="Nhập task mới tại đây..." style="flex: 1;">
+            <button class="btn-update" onclick="updateTask()">Cập nhật</button>
         </div>
     </div>
-
-    <footer>
-        &copy; 2026 - Designed for Dũng. Chúc bạn một hành trình rực rỡ!
-    </footer>
 </div>
+
+<script>
+    // Dữ liệu mặc định 7 ngày trong tuần
+    let scheduleData = {
+        0: { name: "Thứ 5 (09/04)", tasks: { "13:00 - 15:00": "GIA SƯ IELTS", "20:00 - 22:00": "Copywriting cơ bản", "22:15 - 23:15": "Nghe phim Extra English", "23:15 - 00:00": "Phân tích Case Study" }},
+        1: { name: "Thứ 6 (10/04)", tasks: { "13:00 - 15:00": "GIA SƯ IELTS", "20:00 - 22:00": "Excel Data Cleaning", "22:15 - 23:15": "Đọc báo Word of World", "23:15 - 00:00": "Nhật ký phản biện" }},
+        2: { name: "Thứ 7 (11/04)", tasks: { "13:00 - 15:00": "GIA SƯ IELTS", "20:00 - 22:00": "Python Variables", "22:15 - 23:15": "Shadowing thực hành", "23:15 - 00:00": "Tâm lý học hành vi" }},
+        3: { name: "Chủ nhật (12/04)", tasks: { "13:00 - 15:00": "Tự ôn IELTS", "20:00 - 22:00": "Nghỉ ngơi / Review tuần", "22:15 - 23:15": "Xem phim Disney", "23:15 - 00:00": "Lên lịch tuần mới" }},
+        4: { name: "Thứ 2 (13/04)", tasks: { "13:00 - 15:00": "Tự học Listening", "20:00 - 22:00": "Học BA Fundamentals", "22:15 - 23:15": "Học từ vựng mới", "23:15 - 00:00": "Tư duy phản biện" }},
+        5: { name: "Thứ 3 (14/04)", tasks: { "13:00 - 15:00": "Tự học Reading", "20:00 - 22:00": "Excel VLOOKUP", "22:15 - 23:15": "Nghe Podcast", "23:15 - 00:00": "Phân tích Case Study" }},
+        6: { name: "Thứ 4 (15/04)", tasks: { "13:00 - 15:00": "Tự học Writing", "20:00 - 22:00": "Python List/Dict", "22:15 - 23:15": "Shadowing phim", "23:15 - 00:00": "Business Mindset" }}
+    };
+
+    let currentDayIndex = 0;
+
+    function renderSchedule() {
+        const day = scheduleData[currentDayIndex];
+        document.getElementById('current-date-display').innerText = day.name;
+        let html = '';
+        for (const [time, task] of Object.entries(day.tasks)) {
+            html += `<tr><td class="time">${time}</td><td>${task}</td></tr>`;
+        }
+        document.getElementById('schedule-body').innerHTML = html;
+    }
+
+    function changeDay(step) {
+        currentDayIndex += step;
+        if (currentDayIndex > 6) currentDayIndex = 0;
+        if (currentDayIndex < 0) currentDayIndex = 6;
+        renderSchedule();
+    }
+
+    function updateTask() {
+        const time = document.getElementById('time-select').value;
+        const newTask = document.getElementById('new-task-input').value;
+        if (newTask.trim() !== "") {
+            scheduleData[currentDayIndex].tasks[time] = newTask;
+            renderSchedule();
+            document.getElementById('new-task-input').value = "";
+            alert("Đã cập nhật task thành công cho ngày hiện tại!");
+        }
+    }
+
+    // Khởi tạo lần đầu
+    renderSchedule();
+</script>
 
 </body>
 </html>
